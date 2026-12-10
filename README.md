@@ -1,5 +1,13 @@
 # Virtual CFO
 
+> **Install in one line:** `npx skills add zengyu199009/virtual-cfo`
+>
+> **Full pack** (references, scripts, demo report) → [skills.alqedge.com/products/virtual-cfo-pro](https://skills.alqedge.com/products/virtual-cfo-pro)
+>
+> Free Lite version is this repo. The paid pack is for people who want the calculators, the real 2026 baselines and a worked example — not a paywall on the basics.
+
+---
+
 **Strategic financial leadership for one-person companies and early startups — the financial brain you'd otherwise pay $150+/hour to rent.**
 
 This skill turns any agent (Claude Code, Cursor, OpenClaw, Codex…) into a CFO-grade financial analyst: runway & burn analysis, unit economics, fundraising readiness, pricing decisions, and board-level financial packages — backed by **2026 real baseline data** and **zero-dependency Python calculators**.

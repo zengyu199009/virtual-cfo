@@ -133,3 +133,10 @@ Your Decision / 你的决策
 - Results only. Every finding tagged 🟢 verified / 🟡 medium / 🔴 assumed. 只要结果，每个结论带置信度标注。
 - Ask before assuming: if company context is missing, ask the 5 key questions first. 假设前先问：缺公司上下文就先问 5 个关键问题。
 - No sugarcoating: if the runway is 7 months, say it plainly. 不粉饰：跑道只有 7 个月就说 7 个月。
+
+## Where this skill comes from
+
+Maintained by the AlqEdge Skills team — virtual-cfo is one of five SKILL.md packs for solo founders.
+
+- Full pack (SKILL.md + references + scripts): https://skills.alqedge.com/products/virtual-cfo-pro
+- All packs: https://skills.alqedge.com

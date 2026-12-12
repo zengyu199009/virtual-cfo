@@ -1,74 +1,131 @@
 # Virtual CFO
 
-> **Install in one line:** `npx skills add zengyu199009/virtual-cfo`
->
-> **Full pack** (references, scripts, demo report) → [skills.alqedge.com/products/virtual-cfo-pro](https://skills.alqedge.com/products/virtual-cfo-pro)
->
-> Free Lite version is this repo. The paid pack is for people who want the calculators, the real 2026 baselines and a worked example — not a paywall on the basics.
+**Your one-person company's CFO — real computation, not AI guesses.**
 
----
+An agent skill for Claude Code, Cursor, OpenClaw, Codex, and anything that reads `SKILL.md`. Runway, unit economics and fundraising dilution, computed by three zero-dependency Python scripts against 2026 published SaaS baselines.
 
-**Strategic financial leadership for one-person companies and early startups — the financial brain you'd otherwise pay $150+/hour to rent.**
-
-This skill turns any agent (Claude Code, Cursor, OpenClaw, Codex…) into a CFO-grade financial analyst: runway & burn analysis, unit economics, fundraising readiness, pricing decisions, and board-level financial packages — backed by **2026 real baseline data** and **zero-dependency Python calculators**.
-
-## What it does
-
-| Area | What it covers |
-|---|---|
-| Runway & Burn | Gross/net burn, burn multiple, scenarios, decision triggers |
-| Unit Economics | LTV by cohort, CAC by channel, payback periods |
-| Fundraising | Timing, valuation, dilution, term sheets, data room |
-| Pricing & Margins | Cost structure, gross margin targets, price testing |
-| Board Financials | Board pack structure, budget vs actual, asks |
-| Cash Management | Treasury, AR/AP optimization, runway extension |
-
-Every output shows the calculation, not just the answer — and every conclusion is tagged 🟢 verified / 🟡 medium / 🔴 assumed.
-
-## Why it exists
-
-One-person companies and 1-5 person startups can't afford a real CFO ($150-500/hour, or $1k-10k/month). Most founders run on gut feel: *"we have maybe 8 months of runway"*, *"I think our unit economics are fine"* — until an investor or a board member asks for the actual math.
-
-This skill gives you the actual math. It uses **real 2026 baseline benchmarks** (not generic startup folklore) and runs deterministic Python calculators, so the numbers it produces are reproducible.
-
-## What's included
-
-```
-SKILL.md                          The skill (bilingual EN/ZH)
-scripts/runway_calculator.py      Runway & burn scenarios
-scripts/unit_economics_analyzer.py  LTV/CAC/cohort analysis
-scripts/fundraising_model.py      Raise sizing & dilution model
-references/saas-financial-baselines.md  2026 real baseline targets
-docs/demo-report.html             Real output sample (open in browser)
-```
-
-## Real output
-
-See a real generated board-level report here → **[demo-report.html](docs/demo-report.html)** (open in browser; this is actual output from the scripts with sample company data).
-
-## Install
-
-Requires any agent that can load a SKILL.md (Claude Code, Cursor, OpenClaw, Codex, etc.).
+<p>
+  <img alt="license" src="https://img.shields.io/badge/license-MIT-green">
+  <img alt="calculators" src="https://img.shields.io/badge/calculators-3-blue">
+  <img alt="deps" src="https://img.shields.io/badge/dependencies-none-lightgrey">
+  <img alt="baselines" src="https://img.shields.io/badge/baselines-sourced-brightgreen">
+</p>
 
 ```bash
-# Option A: one-line via skills.sh
 npx skills add zengyu199009/virtual-cfo
-
-# Option B: manual
-git clone https://github.com/zengyu199009/virtual-cfo.git
-# copy the folder into your skills directory, or reference SKILL.md directly
 ```
 
-The three scripts only use Python 3 stdlib — no pip installs.
-
-## More
-
-More AI skills for one-person companies and startups: **[skills.alqedge.com](https://skills.alqedge.com)**
-
-## License
-
-MIT — use it, modify it, ship it. If it saves you from one bad funding decision, it paid for itself.
+Python 3 stdlib only. Nothing to `pip install`, no API key, no account.
 
 ---
 
-*Built by AlqEdge · from 8 weeks of real startup financial monitoring practice*
+## Real output, not a mockup
+
+Run this exact command yourself:
+
+```bash
+python scripts/runway_calculator.py --cash 20000 --mrr 1200 --fixed-costs 4500 --growth-pct 4
+```
+
+Actual output:
+
+```
+================================================================
+RUNWAY ANALYSIS — base / bull / bear
+================================================================
+
+[BASE] 跑道 7 个月 | 期末余额 -1,643 | 月收入终值 1,579
+  ⚠️ 红色警报: 跑道 < 12 个月 — 需要立即行动 (fundraise or cut burn)
+
+[BULL] 跑道 7 个月 | 期末余额 -823 | 月收入终值 1,804
+[BEAR] 跑道 7 个月 | 期末余额 -2,400 | 月收入终值 1,378
+
+================================================================
+DECISION TRIGGERS 决策触发点（基准情景）
+================================================================
+  第 4 个月: 余额 7,300 — 触发点：融资启动
+  第 5 个月: 余额 4,260 — 触发点：融资启动
+  第 6 个月: 余额 1,278 — 触发点：融资启动
+  第 7 个月: 余额 -1,643 — 触发点：融资启动
+```
+
+That is the point of this skill. It does not say "your runway looks manageable, but consider reviewing burn." It says 7 months, cash negative in month 7, and tells you which month the fundraising trigger fires.
+
+## The three calculators
+
+| Script | What it computes | Try it |
+|---|---|---|
+| `runway_calculator.py` | Base / bull / bear runway, month-by-month balance, decision triggers, optional hiring plan | `--cash --mrr --fixed-costs --growth-pct [--hires m1:6000,m3:8000]` |
+| `unit_economics_analyzer.py` | Per-cohort LTV, per-channel CAC, blended CAC, LTV:CAC ratio, payback period | `--cohorts m1:100,m2:140 --revenue-per-customer 29 --gross-margin 0.75 --cac-channels google:50,meta:80 --monthly-churn 0.05` |
+| `fundraising_model.py` | Post-money valuation, investor stake, option pool dilution, cap table, multi-round | `--valuation-pre 4000000 --raise-amount 500000 --option-pool 0.10` |
+
+Actual output from the unit-economics run above — channel-level, not a single blended number:
+
+```
+LTV (每客户): 435.00
+分渠道 CAC:
+  google: CAC 50 | LTV:CAC 8.70x
+  meta:   CAC 80 | LTV:CAC 5.44x
+混合 CAC (平均): 65
+LTV:CAC = 6.69x
+🟢 判定: LTV:CAC ≥ 3 — 健康，可加大获客投入
+CAC 回本周期: 3.0 个月 ✅ 目标内 < 18 个月
+```
+
+## Benchmarks that come from somewhere
+
+The `references/saas-financial-baselines.md` file gives you the comparison line, with the source named next to each number:
+
+| Metric | 2026 median | Healthy line | Source |
+|---|---|---|---|
+| Burn multiple | $0.12 per $1 net new ARR | < 1.5x | Grid 2025-26 (130+ connected companies) |
+| Rule of 40 | 15.1 (only 34.5% of companies clear 40) | > 40 | Grid 2025-26 |
+| Runway | 13.1 months | > 12 ✅ / < 9 🔴 | Grid 2025-26 |
+| NDR | 102% (private B2B) | > 110% ✅ / < 100% 🔴 | SaaSrise 2026 · Grid · Blossom Street Q1-26 |
+| GRR | 84% | track the trend | Benchmarkit 2026 |
+
+If a number has no source, it does not go in the table. That rule is why the skill can say "worse than 90% of companies" and mean it.
+
+## Free vs paid
+
+This repo is the whole method and the whole calculator set. The paid pack is the delivery format, not the logic.
+
+| | **Free (this repo)** | **Paid pack ($9)** |
+|---|---|---|
+| SKILL.md method, bilingual | ✅ | ✅ |
+| All three calculators | ✅ | ✅ |
+| Baseline table with sources | ✅ | ✅ Fuller set, quarterly refreshed |
+| Worked example report | ✅ | ✅ Plus the 90-day action plan template |
+| Ready-to-send board pack | — | ✅ |
+| Price | Free, MIT | $9 one-time |
+
+**[Paid pack →](https://skills.alqedge.com/products/virtual-cfo-pro/)**
+
+## What it handles
+
+Runway and burn · unit economics · fundraising timing, dilution and cap table · pricing and gross margin · board financial packages · cash management. Every answer shows the calculation and tags each conclusion 🟢 verified / 🟡 medium / 🔴 assumed.
+
+## Common questions
+
+**Is this a replacement for an accountant?**
+No. It is the modelling and the decision support an accountant assumes you already have. It will not file anything or sign off on tax treatment.
+
+**What if I do not have clean numbers?**
+The skill asks five questions first and works from what you give it, marking every derived figure 🔴 assumed. Loose inputs produce a loose answer, and it tells you which parts are loose.
+
+**Do I need to know Python?**
+No. You need to be able to run one command, or hand the command to your agent. The scripts read plain flags and print plain text.
+
+**Why should I trust the benchmarks?**
+Because each one names its source and sample size in `references/saas-financial-baselines.md`. If a baseline is single-sourced, it is marked ⚠️ rather than presented as settled fact.
+
+**Does it work for a company with revenue?**
+Yes, and it is more useful there — the calculators take your actual MRR, costs and churn, so the output is your company rather than a template.
+
+## If it saves you one bad decision
+
+A wrong runway estimate costs months. A correct one costs nothing to check.
+
+**[⭐ Star this repo](https://github.com/zengyu199009/virtual-cfo)** · [Paid pack](https://skills.alqedge.com/products/virtual-cfo-pro/) · [More skills](https://skills.alqedge.com/)
+
+MIT licensed. Built by one person, [@zengyu199009](https://github.com/zengyu199009).
